@@ -1,5 +1,9 @@
 extends Node3D
 const Forge=preload("res://forge.gd")
+const Sectors=preload("res://sectors.gd")
+var sector=0
+var lifts=[]
+var decks=[]
 const ivory=Color("dfded5")
 const pale=Color("98a9b5")
 const slate=Color("48596a")
@@ -18,6 +22,39 @@ var sun
 var world
 var body=StaticBody3D.new()
 var blocks=[]
+var walk=AStarGrid2D.new()
+func build_walk_grid():
+	walk.region=Rect2i(-42,-42,85,85)
+	walk.cell_size=Vector2(.5,.5)
+	walk.diagonal_mode=AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	walk.default_compute_heuristic=AStarGrid2D.HEURISTIC_OCTILE
+	walk.default_estimate_heuristic=AStarGrid2D.HEURISTIC_OCTILE
+	walk.update()
+	for block in blocks:
+		var center=Vector2(block[0].x,block[0].z)*2.
+		var extent=Vector2(block[1].x,block[1].z)+Vector2.ONE*.91
+		for x in range(ceili(center.x-extent.x),floori(center.x+extent.x)+1):
+			for z in range(ceili(center.y-extent.y),floori(center.y+extent.y)+1):
+				walk.set_point_solid(Vector2i(x,z))
+func cell(p):
+	return Vector2i(clampi(roundi(p.x*2.),-42,42),clampi(roundi(p.z*2.),-42,42))
+func nearest(p):
+	var start=cell(p)
+	if not walk.is_point_solid(start):return start
+	for r in range(1,10):
+		var best=null
+		var dist=INF
+		for x in range(-r,r+1):
+			for z in range(-r,r+1):
+				if maxi(absi(x),absi(z))!=r:continue
+				var c=start+Vector2i(x,z)
+				if walk.is_in_boundsv(c) and not walk.is_point_solid(c) and x*x+z*z<dist:
+					best=c
+					dist=x*x+z*z
+		if best!=null:return best
+	return Vector2i.ZERO
+func at_cell(c,y):
+	return Vector3(c.x*.5,y,c.y*.5)
 var wind=[]
 var rng=RandomNumberGenerator.new()
 func solid(p,s):
@@ -39,7 +76,8 @@ func label(txt,p,angle,scale_px,col,font=preload("res://fonts/tomorrow_Tomorrow-
 	l.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(l)
 	return l
-func setup(m,noise):
+func setup(m,noise,index=0):
+	sector=index
 	mat=m
 	rng.seed=7437
 	add_child(body)
@@ -81,6 +119,13 @@ func setup(m,noise):
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_normal_bias=1.3
 	add_child(sun)
+	if sector!=0:
+		Sectors.new().build(self)
+		balconies()
+		build_walk_grid()
+		f.make(self,mat)
+		f=null
+		return
 	horizon()
 	f.make(self,mat).cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	f=Forge.new()
@@ -100,9 +145,46 @@ func setup(m,noise):
 		bunker(Vector3(15*a,0,0),Vector3(4.2,4.35,5),true)
 		bunker(Vector3(4.6*a,0,0),Vector3(2,1.26,3.2),false)
 		bunker(Vector3(0,0,17*a),Vector3(5,1.2,1.8),false)
+	balconies()
+	build_walk_grid()
 	f.make(self,mat)
 	f=null
 
+func balconies():
+	f.frame()
+	for side in [-1,1]:
+		var color=Color("69ecff40") if side<0 else Color("ffaa3840")
+		var pos=Vector3(19.77*side,3.35,0)
+		var pad=Vector3.ZERO
+		for k in 13:
+			pos.z=side*(posmod(sector*5+6+k,13)-6)*1.8
+			pad=pos-Vector3(0,3.35,8.4*side)
+			var clear=true
+			for b in blocks:
+				var dist=(pad-b[0]).abs()-b[1]*.5
+				var above=(pos-b[0]).abs()-b[1]*.5
+				if maxf(dist.x,dist.z)<1.55 or (above.x<1.6 and above.z<4.2 and b[1].y>2.65):
+					clear=false
+					break
+			if clear:break
+		lifts.append(pad)
+		decks.append(pos)
+		solid(pos-up*.15,Vector3(3.55,.3,8.))
+		f.box(pos-up*.15,Vector3(3.55,.3,8.),slate,.06)
+		for a in [-1,1]:
+			f.box(pos+right*a*1.72-up*.08,Vector3(.1,.14,7.99),color)
+			f.box(pos+front*a*3.97-up*.13,Vector3(3.5,.1,.07),color)
+			for k in 3:
+				var q=pos+front*(k-1)*3.2
+				f.box(q+right*side*1.9-up*.27,Vector3(.75,.55,.3),dark)
+				f.box(q+right*side*2.-up*1.65,Vector3(.33,3.3,.28),slate)
+		for j in 17:f.box(pos+front*(j-8)*.46,Vector3(3.18,.025,.07),dark)
+		f.tube(pad+up*.02,pad+up*.05,1.51,dark,24)
+		f.tube(pad+up*.05,pad+up*.07,1.36,color,24)
+		f.tube(pad+up*.07,pad+up*.09,1.23,black,24)
+		for j in [-1,0,1]:
+			for a in [-1,1]:
+				f.box(pad+Vector3(.29*a,.11,j*.51),Vector3(.74,.035,.15),color,0.,Basis(up,-side*a*.46))
 func horizon():
 	for i in 78:
 		var a=TAU*i/78.
@@ -126,6 +208,8 @@ func horizon():
 		f.box(Vector3(0,h-.6,0),Vector3(sz*.7,1.4,sz*.7),black)
 		f.tube(Vector3.ZERO,up*(h+6.),.1,pale)
 		f.tube(up*(h+6.),up*(h+6.6),.17,lamp)
+	turbines()
+func turbines():
 	f.frame()
 	for i in [-1,1]:
 		for j in 4:
@@ -145,16 +229,44 @@ func horizon():
 		for t in [1,2]:
 			f.box(Vector3(0,2*t-4,i*(32+t*5)),Vector3(180,1.5,3),slate)
 			f.box(Vector3(0,2*t-3,i*(32+t*5)),Vector3(180,.35,3.2),ivory)
+func storm():
+	if DisplayServer.get_name()=="headless":return
+	var rain=GPUParticles3D.new()
+	rain.amount=2100
+	rain.lifetime=.82
+	rain.preprocess=.85
+	rain.visibility_aabb=AABB(Vector3(-32,-4,-32),Vector3(64,24,64))
+	var flow=ParticleProcessMaterial.new()
+	flow.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	flow.emission_box_extents=Vector3(25,.3,25)
+	flow.direction=Vector3(.32,-1,.1)
+	flow.spread=3
+	flow.initial_velocity_min=20
+	flow.initial_velocity_max=24
+	flow.gravity=Vector3(0,-6,0)
+	flow.particle_flag_align_y=true
+	rain.process_material=flow
+	rain.position=Vector3(-3,13,0)
+	var drop=BoxMesh.new()
+	drop.size=Vector3(.011,.33,.011)
+	var surface=StandardMaterial3D.new()
+	surface.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+	surface.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	surface.albedo_color=Color(.74,.87,1.,.32)
+	drop.material=surface
+	rain.draw_pass_1=drop
+	rain.cast_shadow=0
+	add_child(rain)
 func _process(dt):
 	for fan in wind:fan.rotate_object_local(front,dt*.26)
-func floor_tiles():
+func floor_tiles(deck=Color("909ba2"),stripe=red,edge=glow):
 	solid(Vector3(0,-.55,0),Vector3(46,1.1,46))
 	f.box(Vector3(0,-.22,0),Vector3(45,.4,45),black)
 	for i in range(-5,6):
 		for j in range(-5,6):
 			var p=Vector3(i*4,-.085,j*4)
 			var light=abs(i)<=1 or abs(j)<=1
-			var col=Color("909ba2") if light else Color("697988")
+			var col=deck if light else (deck.darkened(.24) if sector else Color("697988"))
 			f.box(p,Vector3(3.983,.17,3.983),col.darkened(rng.randf_range(.0,.105)),.026)
 			for a in [-1,1]:
 				for b in [-1,1]:
@@ -172,9 +284,10 @@ func floor_tiles():
 				f.box(Vector3(a*(3.25+j*.36),.01,z*11.35),Vector3(.18,.013,.66),ivory,0,Basis(up,a*z*-.45))
 		for j in range(-21,22,4):
 			f.box(Vector3(a*20.8,.009,j),Vector3(.26,.012,3.97),dark)
-			f.box(Vector3(a*20.8,.019,j),Vector3(.094,.012,2.24),glow)
+			f.box(Vector3(a*20.8,.019,j),Vector3(.094,.012,2.24),edge)
+	if sector in [1,2,4,5,6,8,9]:return
 	f.tube(up*.016,up*.036,3.28,dark,48)
-	f.tube(up*.036,up*.045,3.08,red,48)
+	f.tube(up*.036,up*.045,3.08,stripe,48)
 	f.tube(up*.045,up*.055,2.9,slate,48)
 	for k in 32:
 		var b=Basis(up,k*TAU/32.)
@@ -253,5 +366,3 @@ func bunker(p,s,big):
 			f.box(p+Vector3((s.x*.5-.16)*b,h*.76,(s.z*.5-.12)*a),Vector3(.42,.165,.41),red if big else ivory,.03)
 		for j in 3:
 			f.box(p+Vector3(a*s.x*.5,h*.4,j*.18-.18),Vector3(.05,h*.31,.1),dark)
-
-

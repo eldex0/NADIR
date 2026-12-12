@@ -9,9 +9,10 @@ using System.Reflection;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("NADIR")]
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.5.0.0")]
 
 sealed class Wizard : Form {
+    const string version="1.5.0";
     readonly List<Dictionary<string,string>> languages=new List<Dictionary<string,string>>();
     readonly ComboBox picker=new ComboBox();
     readonly CheckBox desktop=new CheckBox();
@@ -44,7 +45,7 @@ sealed class Wizard : Form {
     }
     Wizard(string step,string culture) {
         mode=step;
-        Text="NADIR    /    1.1.0";
+        Text="NADIR    /    "+version;
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         ClientSize=new Size(904,540);
         AutoScaleMode=AutoScaleMode.None;
@@ -117,7 +118,7 @@ sealed class Wizard : Form {
         g.SmoothingMode=SmoothingMode.AntiAlias;
         using(var brush=new SolidBrush(orange))
             for(int i=0;i<3;i++){int x=49+i*11; g.FillPolygon(brush,new[]{new Point(x,61),new Point(x+7,61),new Point(x+15,43),new Point(x+8,43)});}
-        LabelAt(g,"WINDOWS   x64     /     V 1.1.0",104,42,320,30,14,Color.White,true);
+        LabelAt(g,"WINDOWS   x64     /     V "+version,104,42,320,30,14,Color.White,true);
         g.TextRenderingHint=TextRenderingHint.AntiAliasGridFit;
         using(var f=new Font(fonts.Families[0],95,FontStyle.Bold|FontStyle.Italic,GraphicsUnit.Pixel))
             g.DrawString("NADIR",f,Brushes.White,34,65);

@@ -1,30 +1,169 @@
 NADIR    /    SECTEUR 07                                      Windows x64
 ═══════════════════════════════════════════════════════════════════════════
 
-Lance NADIR-Setup-1.1.0.exe ou ouvre directement NADIR.exe (portable). Pour la version portable, aucune installation ni connexion
-n’est nécessaire. Le jeu propose 21 langues. L’exécutable local n’est pas signé.
+Lance NADIR-Setup-1.5.0.exe ou ouvre directement NADIR.exe (portable).
+Tu peux jouer hors ligne. Le jeu propose 21 langues.
+Les exécutables ne sont pas signés.
+
+BIEN DÉMARRER
+
+Tab       Ouvre la galerie des cartes au menu, au briefing et dans le salon.
+          Choisis une vignette ou utilise les flèches et Entrée. Les touches
+          1 à 9 sélectionnent les cartes correspondantes et 0 la dixième.
+Tab       En partie, maintiens la touche pour afficher le plan en direct.
+P         Consulte ton bilan dans le menu. Le suivi commence en 1.4.0.
+Espace    Sur une dalle à chevrons, saute pour atteindre la passerelle.
+F         Près d’un allié à terre, maintiens F pendant 1,15 seconde.
+Tab       Dans les paramètres, ouvre les options de confort et de viseur.
+
+Chaque chapitre cache un fragment sur une passerelle. Cherche le losange
+doré du radar. La collecte est facultative et rapporte 75 crédits une fois
+par chapitre. Le dixième fragment vaut 250 crédits.
+
+En Extrême, les adversaires arrivent plus vite et la santé se régénère
+plus lentement après six secondes sans dégâts. Les records par carte
+s’ajoutent aux anciens records par mode et difficulté.
+
+NOUVEAUTÉS 1.5.0
+
+En Histoire, les 29 zones proposent 36 étapes. Suis le tracé cyan de la
+carte. La campagne se sauvegarde par chapitre. Recommencer relance la
+première zone du chapitre choisi.
+
+Tenir la zone    Reste quatre secondes dans le cercle, même pendant le
+                 combat. Tu peux en sortir sans perdre ta progression.
+                 Termine le combat et rejoins le cercle pour continuer.
+Sprint bonus     Rejoins la balise en neuf secondes après le combat pour
+                 gagner 40 crédits et 300 points. Aucun échec hors délai.
+Relais           Active les deux bornes dans l’ordre indiqué par le radar.
+Extraction       Après le dernier combat de Zénith, atteins le pylône puis
+                 reviens au point de départ pour terminer l’histoire.
+
+En Extrême, en Survie et en Blitz, une alerte de surchauffe apparaît si tu
+restes sur place pendant un combat. Éloigne-toi de 2,5 m pour la dissiper.
+Au bout de six secondes les dégâts augmentent à chaque nouvelle impulsion.
+Le temps passé dans le menu des modules ne compte pas.
+Terminer la Survie rapporte 300 crédits supplémentaires. Le délai minimal
+de l’esquive avec Impulsion est de 0,32 seconde.
 
 MISSION
 
-Survis à cinq vagues sur la plateforme orbitale. La dernière comprend Némésis.
+Survis à dix vagues sur la plateforme orbitale. La dernière comprend Némésis.
 Le radar indique la position des drones. Quand un chevron jaune apparaît, un
 drone prépare son tir. Change de direction, esquive ou passe derrière un abri.
 Après quelques secondes sans dégâts, tes points de vie remontent.
 
+ÉQUIPE
+
+VEGA et ORION combattent avec toi en Survie. VEGA t’accompagne en Blitz.
+En Histoire, ton équipe compte un à trois alliés selon le chapitre.
+Tu peux relever un allié par zone ou par groupe de cinq vagues en solo.
+L’allié retrouve 60 % de sa santé. Les dégâts interrompent le secours.
+Ses éliminations ne rapportent pas de points.
+
+MODES
+
+Survie    Dix vagues, un module entre les vagues, Némésis à la fin.
+Blitz     Vagues sans fin, un module toutes les cinq vagues. Les drones
+          deviennent plus solides et tirent plus vite.
+Histoire  Dix chapitres en zones reliées. Vide la zone, rejoins le
+          pylône bleu, avance. Chaque victoire débloque le chapitre suivant.
+Multi     Réseau local. Un joueur héberge, les autres rejoignent par
+          adresse IP. Dix modes coopératifs, sans module.
+
+M         Changer de mode dans le menu principal. Le record est gardé par mode
+          et par difficulté. Le bouton Histoire choisit le chapitre débloqué.
+
+CARTES
+
+Survie et Blitz proposent dix cartes dès le départ. Utilise les flèches
+gauche et droite de la ligne Carte dans le menu, ou celles du clavier.
+Le décor change immédiatement. Ton choix est enregistré sur ce PC.
+
+Chaque chapitre de l’histoire a sa propre carte. Le plan du briefing
+indique ton départ, les abris et les objectifs numérotés. Après chaque
+combat, suis la flèche bleue et le tracé du radar jusqu’au pylône.
+
+01  Signal       Plateforme orbitale et éoliennes
+02  Nid          Alvéoles et groupes de capsules
+03  Brèche       Chaussée fracturée sous un ciel de poussière
+04  Némésis      Arène circulaire et anneaux écarlates
+05  Citadelle    Portes fortifiées et cours intérieures
+06  Forge        Cuves, convoyeurs et fours suspendus
+07  Archives     Allées de serveurs et passages transversaux
+08  Tempête      Parc éolien sous la pluie, abris bas
+09  Cœur         Réacteur et anneaux en rotation
+10  Zénith       Sommet blanc et or au lever du soleil
+
+MULTIJOUEUR
+
+Choisis le mode Multi, puis Jouer. Héberge sur le premier PC. Sur le
+deuxième, colle son adresse IPv4 locale avec Ctrl + V et rejoins la partie.
+127.0.0.1 désigne ton propre ordinateur. La connexion attend huit secondes
+au maximum avant de rendre la main. Échap permet d’annuler immédiatement.
+Utilise la version 1.5.0 sur chaque PC et un réseau local de confiance.
+
+En réseau, chaque joueur reçoit le bonus des vagues terminées en équipe.
+À zéro PV, tu observes un partenaire. Tu reviens avec 60 PV à la vague
+suivante si un partenaire survit. Si tout le monde tombe, la partie est
+perdue. Quitter en tant qu’hôte ferme toujours la session.
+
+LES DIX MODES
+
+Coopération   Dix vagues, soin normal.
+Horde         Vagues sans fin, ennemis plus solides à chaque vague.
+Blitz         Vagues sans fin, courtes, apparitions rapides.
+Némésis       Cinq vagues, Némésis à la troisième, soin réduit.
+Duel          Cinq vagues, aucun soin, comparez vos scores locaux.
+Sniper        Six vagues, RAIL imposé, aucun soin.
+Défense       Huit vagues, jusqu’à huit ennemis à la fois.
+Chaos         Huit vagues, soldats humains, ennemis plus solides.
+Ruée          Six vagues, apparitions rapides, neuf ennemis à la fois.
+Entraînement  Vagues sans fin, drones faibles, tu ne prends pas de dégâts.
+
+Sur l’écran Multi, utilise gauche et droite pour le mode, haut et bas pour
+la carte. L’hôte choisit la carte et les autres joueurs la chargent
+automatiquement. Tous les participants doivent utiliser la même version.
+
+Héberger  H lance la partie sur le port UDP 7777. Elle démarre tout de suite.
+Rejoindre Tape l’adresse IP de l’hôte (chiffres et point), puis clique sur
+          Rejoindre, ou appuie sur Entrée. Retour arrière efface un signe.
+
+Les ennemis et les tirs sont calculés par l’hôte. Les autres joueurs voient
+la même partie. Il n’y a pas d’escouade alliée et pas de module entre les
+vagues. Les scores et les achats restent sur chaque machine.
+
+MISE À JOUR
+
+Au démarrage, le jeu demande à GitHub la dernière version publiée.
+Si une nouvelle version fournit NADIR.exe avec son empreinte SHA-256,
+le bouton Mise à jour apparaît. Le jeu vérifie le fichier téléchargé
+avant de tenter le remplacement et le redémarrage. Le bouton Vérifier des paramètres refait le
+contrôle. Sans connexion, le jeu marche normalement et rien ne s’affiche.
+
+ARMURERIE
+
+B         Ouvrir la boutique depuis le menu principal.
+Les drones et les soldats ennemis donnent des crédits. La boutique vend 22
+armes en plus des deux du départ, et 24 apparences d’arme. Deux onglets, trois
+pages de huit objets. Les crédits et les achats sont enregistrés dans profil.cfg.
+
 Enchaîne les éliminations en moins de trois secondes pour augmenter le
 multiplicateur de score, jusqu’à ×5. Une touche ennemie interrompt la série.
-Après chaque vague, choisis un module. Les bonus se cumulent pour la partie.
-Les chargeurs se remplissent et tu récupères jusqu’à 35 PV entre deux vagues.
+En Survie, choisis un module entre les vagues. Les bonus se cumulent pour la partie.
+Les chargeurs se remplissent et tu récupères jusqu’à 35 PV entre deux vagues (20 en Extrême).
 
 COMMANDES
 
 L                    Langues depuis le menu principal ou les paramètres
+Tab / flèches        Changer d’onglet et de page dans l’armurerie
+B                    Armurerie depuis le menu principal
 ZQSD ou WASD         Déplacement
 Souris               Orientation
 Clic gauche          Tir continu
 Clic droit maintenu  Visée rapprochée
-E ou molette         Alterner entre Vector et Nova
-1 et 2               Sélection directe sur la rangée du haut
+E ou molette         Arme suivante parmi celles achetées
+1 à 9                Sélection directe des armes possédées
 R                    Recharge manuelle, réserve illimitée
 Espace               Saut, puis deuxième saut en l’air
 Maj                  Esquive brève dans la direction du mouvement
@@ -42,13 +181,5 @@ En mode batterie, le profil Équilibré et une limite de 60 FPS réduisent la
 charge. Les options et le meilleur score sont enregistrés localement dans
 %APPDATA%\Godot\app_userdata\NADIR\profil.cfg.
 
-Le test initial de la version 1.0 a mesuré 331,7 images/s sur 11 secondes
-en 1920 × 1080 Ultra, limite désactivée, avec six drones en fin de séquence.
-La médiane était de 3,01 ms par image et le 95e centile de 4,15 ms.
-C’est un essai automatisé en fenêtre. Les performances peuvent varier selon
-l’alimentation du portable, les températures et les applications ouvertes.
-
-Le mode solo comporte une arène, trois difficultés et 37 adversaires au total.
+Le mode Survie propose dix cartes, trois difficultés et 89 adversaires.
 Les crédits du moteur Godot et des polices figurent dans Licences.txt.
-
-

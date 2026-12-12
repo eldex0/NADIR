@@ -63,9 +63,15 @@ func tube(a:Vector3,b:Vector3,r:float,col:Color,sides=12,r2=-1.0):
 	for i in sides:
 		var j=(i+1)%sides
 		face([cap1[i],cap1[j],cap2[j],cap2[i]],((cap1[i]+cap1[j])*.5-a).normalized(),col)
+var tags=PackedVector2Array()
+func tag(id):
+	while tags.size()<v.size():tags.append(Vector2(float(id),0.))
 func mesh(mat):
 	var arrays=[]
 	arrays.resize(Mesh.ARRAY_MAX)
+	if not tags.is_empty():
+		tag(0)
+		arrays[Mesh.ARRAY_TEX_UV2]=tags
 	arrays[Mesh.ARRAY_VERTEX]=v
 	arrays[Mesh.ARRAY_NORMAL]=n
 	arrays[Mesh.ARRAY_COLOR]=c

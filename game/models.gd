@@ -52,11 +52,83 @@ static func drone(kind,mat):
 			f.box(X*.1*a,Vector3(.38,1.15,.85),red,.14)
 			for k in 5:f.box(Vector3(.1*a,.35-k*.17,.42),Vector3(.18,.064,.03),core)
 	return f.mesh(mat)
-static func blaster(mode,mat):
+static func human(kind,mat):
+	var f=Forge.new()
+	var suit=[Color("d8d2c4"),Color("46556a"),Color("20262f")][kind]
+	var plate=[steel,Color("2f3a48"),black][kind]
+	var glow=[Color("69ecff"),Color("ffaf46"),Color("ff552e")][kind]
+	# Legs, boots and kneepads
+	for a in [-1,1]:
+		f.box(Vector3(.13*a,.07,-.03),Vector3(.23,.15,.36),black,.035)
+		f.box(Vector3(.13*a,.27,0),Vector3(.18,.32,.2),plate,.04)
+		f.box(Vector3(.13*a,.105,-.095),Vector3(.225,.068,.27),steel,.018)
+		f.box(Vector3(.13*a,.38,-.1),Vector3(.17,.18,.1),suit,.034)
+		f.tag(1 if a<0 else 2)
+		f.tube(Vector3(.13*a,.39,0),Vector3(.13*a,.86,0),.108,plate,8,.132)
+		f.box(Vector3(.13*a,.64,-.064),Vector3(.21,.31,.16),suit,.045)
+		f.box(Vector3(.13*a,.78,0),Vector3(.23,.2,.25),suit,.05)
+		f.box(Vector3(.13*a,.42,-.13),Vector3(.17,.26,.06),plate,.02)
+		f.box(Vector3(.13*a,.64,-.149),Vector3(.115,.031,.023),glow)
+		f.tag(3 if a<0 else 4)
+	# Hips, chest and backpack
+	f.box(Vector3(0,.94,0),Vector3(.44,.2,.27),plate,.05)
+	f.box(Vector3(0,1.19,0),Vector3(.5,.44,.3),suit,.07)
+	f.box(Vector3(0,1.2,-.16),Vector3(.42,.34,.06),plate,.03)
+	f.box(Vector3(0,1.26,-.2),Vector3(.2,.11,.02),glow)
+	f.box(Vector3(.16,1.09,-.17),Vector3(.1,.06,.03),black)
+	f.box(Vector3(0,1.2,.2),Vector3(.42,.44,.2),plate,.05)
+	f.box(Vector3(0,1.31,.31),Vector3(.3,.1,.04),black)
+	for a in [-1,1]:f.box(Vector3(.14*a,1.2,.32),Vector3(.06,.28,.03),glow)
+	for a in [-1,1]:
+		f.box(Vector3(.206*a,.997,-.095),Vector3(.121,.15,.19),grey,.025)
+		f.box(Vector3(.206*a,1.035,-.196),Vector3(.082,.036,.023),steel)
+	f.box(Vector3(0,1.395,0),Vector3(.38,.095,.33),plate,.04)
+	f.box(Vector3(0,1.218,-.2),Vector3(.32,.021,.022),black)
+	f.tag(5)
+	# Shoulders, arms and gloves
+	for a in [-1,1]:
+		f.box(Vector3(.32*a,1.33,0),Vector3(.19,.19,.28),plate,.06)
+		var elbow=Vector3(.335*a,1.064,.008 if a>0 else -.132)
+		var hand=Vector3(.19,.97,-.272) if a>0 else Vector3(.119,1.,-.51)
+		f.tube(Vector3(.32*a,1.31,0),elbow,.092,suit,8)
+		f.tube(elbow,hand,.079,plate,8,.06)
+		f.box(elbow,Vector3(.147,.14,.164),grey,.032)
+		f.box(hand,Vector3(.135,.137,.16),black,.03)
+		f.box(Vector3(.409*a,1.34,.005),Vector3(.025,.056,.16),glow,.01)
+	f.tag(6)
+	# Neck, head, helmet and visor
+	f.tube(Vector3(0,1.42,0),Vector3(0,1.5,0),.07,plate,8)
+	f.box(Vector3(0,1.58,0),Vector3(.24,.24,.24),Color("c99a72"),.06)
+	f.box(Vector3(0,1.63,.01),Vector3(.31,.28,.31),suit,.08)
+	f.box(Vector3(0,1.58,-.15),Vector3(.25,.14,.06),plate,.03)
+	f.box(Vector3(0,1.58,-.185),Vector3(.19,.09,.02),glow)
+	f.box(Vector3(0,1.73,-.06),Vector3(.2,.06,.18),plate,.02)
+	f.box(Vector3(.1,1.705,-.1),Vector3(.03,.03,.03),glow)
+	for a in [-1,1]:
+		f.box(Vector3(.15*a,1.603,.018),Vector3(.059,.161,.136),plate,.019)
+		f.box(Vector3(.154*a,1.637,-.055),Vector3(.047,.036,.015),glow)
+	f.box(Vector3(0,1.658,-.15),Vector3(.297,.048,.128),plate,.019)
+	f.tag(7)
+	# Equipment
+	f.frame(Vector3(.19,1.02,-.3),Basis(Vector3.UP,-.12))
+	f.box(Vector3(0,0,.1),Vector3(.09,.15,.46),soot,.02)
+	f.box(Vector3(0,.05,-.12),Vector3(.07,.08,.2),black,.015)
+	f.tube(Vector3(0,.01,-.22),Vector3(0,.01,-.52),.026,steel,8)
+	f.tube(Vector3(0,.01,-.5),Vector3(0,.01,-.54),.03,glow,8)
+	f.box(Vector3(0,-.1,.02),Vector3(.06,.14,.1),black,.02)
+	f.box(Vector3(0,.085,.02),Vector3(.07,.04,.16),glow)
+	f.frame()
+	f.tag(6)
+	return f.mesh(mat)
+static func blaster(mode,mat,s0=null,s1=null,s2=null):
 	var f=Forge.new()
 	var shell=white if mode==0 else red
 	var stripe=red if mode==0 else white
 	var led=ice if mode==0 else gold
+	if s0!=null:
+		shell=s0
+		stripe=s1
+		led=s2
 	# Angular chassis, recessed side panels, luminous charge readout
 	f.box(Vector3(0,0,-.14),Vector3(.151,.165,.67),soot,.026)
 	f.box(Vector3(0,-.068,.068),Vector3(.145,.195,.32),grey,.036)
@@ -111,4 +183,3 @@ static func blaster(mode,mat):
 	f.box(Vector3(.043,-.102,.135),Vector3(.119,.176,.162),black,.032)
 	f.tube(Vector3(.09,-.167,.135),Vector3(.285,-.29,.34),.091,soot,10,.117)
 	return f.mesh(mat)
-

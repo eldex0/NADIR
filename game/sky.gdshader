@@ -1,5 +1,8 @@
 shader_type sky;
 uniform sampler2D grit : filter_linear_mipmap,repeat_enable;
+uniform int sector = 0;
+uniform vec4 horizon : source_color;
+uniform vec4 zenith : source_color;
 void sky(){
 	vec3 ray=EYEDIR;
 	vec3 sun=normalize(vec3(.29,.37,-1.));
@@ -18,5 +21,22 @@ void sky(){
 	}
 	color+=vec3(5.,2.8,1.6)*smoothstep(.007,0.,edge);
 	color+=vec3(1.,.55,.29)*exp(-length(ray-sun+vec3(.12,.133,-.012))*33.)*4.;
+	if(sector!=0){
+		float y2=smoothstep(.01,.65,y);
+		vec3 sky=mix(horizon.rgb*1.6,zenith.rgb,y2);
+		vec3 cloud=mix(horizon.rgb,vec3(1.),sector==9?.8:.18);
+		sky=mix(sky,cloud*1.52,smoothstep(.49,.74,mist)*smoothstep(.0,.22,y));
+		if(sector==7){
+			sky*=.39+mist*mist*1.7;
+		}else if(sector==9 || sector==2 || sector==4 || sector==1){
+			vec3 star=normalize(vec3(sector==9?0.0:-.4,sector==9?.28:.49,-1.));
+			float r=length(ray-star);
+			sky+=vec3(1.,.78,.44)*(.065/(r+.02)+4.*(1.-smoothstep(.101,.107,r)));
+		}else{
+			sky+=horizon.rgb*.08/(edge+.025);
+			if(d<disc){sky*=.12+.44*pow(d/disc,8.);}
+		}
+		color=sky;
+	}
 	COLOR=color;
 }

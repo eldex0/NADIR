@@ -1,20 +1,25 @@
 Unicode true
 RequestExecutionLevel user
 !include "LogicLib.nsh"
+!include "FileFunc.nsh"
 !include "x64.nsh"
+!ifndef VERSION
+  !define VERSION "1.5.0"
+!endif
 !define APPKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\NADIR-eldex0"
 Name "NADIR"
-Caption "NADIR   /   1.1.0"
+Caption "NADIR   /   ${VERSION}"
 Icon "mark.ico"
 UninstallIcon "mark.ico"
-OutFile "${BIN}\NADIR-Setup-1.1.0.exe"
+OutFile "${BIN}\NADIR-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\NADIR"
-VIProductVersion "1.1.0.0"
+VIProductVersion "${VERSION}.0"
 VIAddVersionKey "ProductName" "NADIR"
 VIAddVersionKey "FileDescription" "NADIR Setup"
-VIAddVersionKey "FileVersion" "1.1.0"
+VIAddVersionKey "FileVersion" "${VERSION}"
+VIAddVersionKey "ProductVersion" "${VERSION}"
 VIAddVersionKey "LegalCopyright" "NADIR / eldex0"
-SetCompressor lzma
+SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 XPStyle on
 AutoCloseWindow true
@@ -76,12 +81,13 @@ Section "NADIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   WriteRegStr HKCU "${APPKEY}" "DisplayName" "NADIR"
   WriteRegStr HKCU "${APPKEY}" "Publisher" "eldex0"
-  WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.1.0"
+  WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "${VERSION}"
   WriteRegStr HKCU "${APPKEY}" "DisplayIcon" "$INSTDIR\NADIR.exe"
   WriteRegStr HKCU "${APPKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${APPKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${APPKEY}" "Language" "$LangCode"
-  WriteRegDWORD HKCU "${APPKEY}" "EstimatedSize" 97700
+  ${GetSize} "$INSTDIR" "/S=0K" $3 $4 $5
+  WriteRegDWORD HKCU "${APPKEY}" "EstimatedSize" $3
   WriteRegDWORD HKCU "${APPKEY}" "NoRepair" 1
   WriteRegDWORD HKCU "${APPKEY}" "NoModify" 1
   ${IfNot} ${FileExists} "$SMPROGRAMS\NADIR.lnk"
