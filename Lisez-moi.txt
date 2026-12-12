@@ -1,0 +1,54 @@
+NADIR    /    SECTEUR 07                                      Windows x64
+═══════════════════════════════════════════════════════════════════════════
+
+Lance NADIR-Setup-1.1.0.exe ou ouvre directement NADIR.exe (portable). Pour la version portable, aucune installation ni connexion
+n’est nécessaire. Le jeu propose 21 langues. L’exécutable local n’est pas signé.
+
+MISSION
+
+Survis à cinq vagues sur la plateforme orbitale. La dernière comprend Némésis.
+Le radar indique la position des drones. Quand un chevron jaune apparaît, un
+drone prépare son tir. Change de direction, esquive ou passe derrière un abri.
+Après quelques secondes sans dégâts, tes points de vie remontent.
+
+Enchaîne les éliminations en moins de trois secondes pour augmenter le
+multiplicateur de score, jusqu’à ×5. Une touche ennemie interrompt la série.
+Après chaque vague, choisis un module. Les bonus se cumulent pour la partie.
+Les chargeurs se remplissent et tu récupères jusqu’à 35 PV entre deux vagues.
+
+COMMANDES
+
+L                    Langues depuis le menu principal ou les paramètres
+ZQSD ou WASD         Déplacement
+Souris               Orientation
+Clic gauche          Tir continu
+Clic droit maintenu  Visée rapprochée
+E ou molette         Alterner entre Vector et Nova
+1 et 2               Sélection directe sur la rangée du haut
+R                    Recharge manuelle, réserve illimitée
+Espace               Saut, puis deuxième saut en l’air
+Maj                  Esquive brève dans la direction du mouvement
+Échap                Pause, commandes et paramètres
+F3                   Afficher ou masquer le compteur d’images
+F11                  Basculer entre fenêtre et plein écran
+1, 2 ou 3            Choisir un module entre les vagues
+Entrée               Démarrer, reprendre ou rejouer
+
+RÉGLAGES
+
+Profil initial pour la RTX 3050 Laptop 4 Go et l’écran Full HD à 144 Hz.
+Plein écran, qualité Ultra, rendu natif, anticrénelage MSAA 2×, limite 144 FPS.
+En mode batterie, le profil Équilibré et une limite de 60 FPS réduisent la
+charge. Les options et le meilleur score sont enregistrés localement dans
+%APPDATA%\Godot\app_userdata\NADIR\profil.cfg.
+
+Le test initial de la version 1.0 a mesuré 331,7 images/s sur 11 secondes
+en 1920 × 1080 Ultra, limite désactivée, avec six drones en fin de séquence.
+La médiane était de 3,01 ms par image et le 95e centile de 4,15 ms.
+C’est un essai automatisé en fenêtre. Les performances peuvent varier selon
+l’alimentation du portable, les températures et les applications ouvertes.
+
+Le mode solo comporte une arène, trois difficultés et 37 adversaires au total.
+Les crédits du moteur Godot et des polices figurent dans Licences.txt.
+
+

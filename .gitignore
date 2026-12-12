@@ -1,0 +1,9 @@
+game/.godot/
+dist/
+installer/Languages.nsh
+installer/Wizard.exe
+installer/wizard-*.png
+*.log
+Thumbs.db
+.DS_Store
+
